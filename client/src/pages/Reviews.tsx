@@ -74,7 +74,7 @@ const Reviews = () => {
             const formattedDate = new Date(review.createdAt).toLocaleDateString();
 
             return (
-              <div key={review.id} className="glass-card space-y-3 p-5">
+              <div key={review.id} className="glass-card space-y-3 p-5 overflow-hidden">
                 {/* Review header */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
@@ -91,14 +91,14 @@ const Reviews = () => {
                 </div>
 
                 {/* Review body */}
-                <p className="text-sm leading-relaxed text-slate-700">{review.body}</p>
+                <p className="text-sm leading-relaxed text-slate-700 break-words">{review.body}</p>
 
                 {/* Book info */}
                 {review.book && (
                   <div className="flex items-center justify-between border-t border-white/40 pt-3">
                     <div className="min-w-0">
                       <p className="text-xs text-slate-500">Review for:</p>
-                      <p className="text-sm font-semibold text-slate-800 truncate">
+                      <p className="text-sm font-semibold text-slate-800 truncate max-w-[200px] sm:max-w-none">
                         {review.book.title}
                       </p>
                       <p className="text-xs text-slate-500">by {review.book.author}</p>

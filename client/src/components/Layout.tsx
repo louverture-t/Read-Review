@@ -121,7 +121,7 @@ const Layout = ({ children }: LayoutProps) => {
         </aside>
 
         {/* ── Main Content ────────────────────────── */}
-        <main className="lg:ml-64 w-full lg:w-auto px-4 sm:px-6 lg:px-8 lg:pr-6">{children}</main>
+        <main className="lg:ml-64 min-w-0 flex-1 px-4 sm:px-6 lg:px-8 lg:pr-6 overflow-hidden">{children}</main>
       </div>
     </div>
   );

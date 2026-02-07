@@ -42,9 +42,9 @@ const BookCard = ({ book }: BookCardProps) => {
   const titleLines = formatTitleForCover(book.title);
 
   return (
-    <div className="glass-card rounded-2xl p-3 flex gap-3">
+    <div className="glass-card rounded-2xl p-3 flex gap-3 overflow-hidden">
       {/* ── Left: gradient cover placeholder ── */}
-      <div className={`w-20 h-28 rounded-lg bg-gradient-to-br ${gradientClass} flex-shrink-0 flex flex-col items-center justify-center px-2 py-2`}>
+      <div className={`w-20 h-28 rounded-lg bg-gradient-to-br ${gradientClass} flex-shrink-0 flex flex-col items-center justify-center px-2 py-2 overflow-hidden`}>
         <div className="text-center">
           <div className="text-white/40 text-[10px] mb-0.5">—</div>
           {titleLines.map((line, idx) => (
@@ -57,16 +57,16 @@ const BookCard = ({ book }: BookCardProps) => {
       </div>
 
       {/* ── Right: content ── */}
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 overflow-hidden">
         {/* Title + Review badge row */}
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-2">
           <Link
             to={`/books/${book.id}`}
-            className="text-sm font-semibold leading-snug text-slate-900 no-underline transition hover:text-accent flex-1"
+            className="text-sm font-semibold leading-snug text-slate-900 no-underline transition hover:text-accent min-w-0 line-clamp-2"
           >
             {book.title}
           </Link>
-          <span className="flex-shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
+          <span className="flex-shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent whitespace-nowrap">
             {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
           </span>
         </div>
@@ -77,18 +77,18 @@ const BookCard = ({ book }: BookCardProps) => {
         </p>
 
         {/* Author */}
-        <p className="text-xs font-medium text-slate-500">
+        <p className="text-xs font-medium text-slate-500 truncate">
           by <span className="text-slate-700">{book.author}</span>
         </p>
 
         {/* Footer */}
         <div className="mt-auto flex items-center justify-between border-t border-white/40 pt-2.5">
           {/* User avatar + metadata */}
-          <div className="flex items-center gap-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[9px] font-bold text-white">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[9px] font-bold text-white flex-shrink-0">
               {initials}
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 truncate">
               <strong className="text-slate-700">{book.user?.username || 'Unknown'}</strong>
               <span className="mx-1.5 text-slate-300">·</span>
               {formattedDate}

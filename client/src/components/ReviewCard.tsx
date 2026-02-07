@@ -41,7 +41,7 @@ const ReviewCard = ({ review, currentUserId, onReviewUpdated }: ReviewCardProps)
   };
 
   return (
-    <div className="glass space-y-3 p-5">
+    <div className="glass space-y-3 p-5 overflow-hidden">
       {editing ? (
         <form onSubmit={handleEditSubmit} className="space-y-3">
           {editError && (
@@ -74,7 +74,7 @@ const ReviewCard = ({ review, currentUserId, onReviewUpdated }: ReviewCardProps)
       ) : (
         <>
           {/* Body */}
-          <p className="leading-relaxed text-slate-700">{review.body}</p>
+          <p className="leading-relaxed text-slate-700 break-words">{review.body}</p>
 
           {/* Metadata footer */}
           <div className="flex items-center justify-between border-t border-white/40 pt-3">

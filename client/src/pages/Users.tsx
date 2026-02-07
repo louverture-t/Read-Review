@@ -63,7 +63,7 @@ const Users = () => {
                 </div>
 
                 {/* Info */}
-                <div className="min-w-0 space-y-1">
+                <div className="min-w-0 flex-1 space-y-1 overflow-hidden">
                   <p className="truncate text-sm font-semibold text-slate-900">
                     {user.username}
                   </p>
